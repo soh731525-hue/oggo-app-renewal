@@ -6,7 +6,6 @@ import '../../core/tokens.dart';
 import '../../widgets/app_scope.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/cards.dart';
-import '../../widgets/chips.dart';
 import '../../widgets/screen_shell.dart';
 import '../../widgets/art.dart';
 

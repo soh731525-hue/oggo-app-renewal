@@ -289,7 +289,7 @@ class _Badge extends StatelessWidget {
 }
 
 /// 비동기 목록을 슬리버로 — 로딩·빈 상태를 한 곳에서 처리
-class _AsyncSliver<T> extends StatelessWidget {
+class _AsyncSliver<E> extends StatelessWidget {
   const _AsyncSliver({
     super.key,
     required this.load,
@@ -297,13 +297,13 @@ class _AsyncSliver<T> extends StatelessWidget {
     this.empty = '아직 등록된 항목이 없어요',
   });
 
-  final Future<List<T>> Function() load;
-  final Widget Function(BuildContext, T) itemBuilder;
+  final Future<List<E>> Function() load;
+  final Widget Function(BuildContext, E) itemBuilder;
   final String empty;
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<T>>(
+    return FutureBuilder<List<E>>(
       future: load(),
       builder: (context, snap) {
         if (!snap.hasData) {

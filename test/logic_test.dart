@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:oggo_app/core/api.dart';
 import 'package:oggo_app/core/app_state.dart';
 import 'package:oggo_app/core/constants.dart';
+import 'package:oggo_app/core/models.dart';
 
 void main() {
   group('오지빙글 확률표', () {
