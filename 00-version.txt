@@ -1,5 +1,5 @@
-커밋: ee389cb1d5d07c3ee10e643932019aa86603024d
-시각: 2026-12-01 09:01:39 UTC
+커밋: 6ccd228d5cac8b1a1392af4003e4571833b608ab
+시각: 2026-12-01 09:07:10 UTC
 
 Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
 Framework • revision ae9b586f34 (12 days ago) • 2026-11-18 17:01:07 -0800
