@@ -1,5 +1,5 @@
 00:00 +0: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart
-00:00 +0: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +0: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: 오지빙글 확률표 확률 합이 100%
 00:00 +1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +2: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +3: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
@@ -20,10 +20,10 @@
 00:00 +18: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +19: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +20: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
-00:00 +21: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
+00:01 +21: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
 00:01 +22: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
 00:01 +23: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지파크 세그먼트 탭 세 개가 동작한다
 00:01 +24: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 관심 업종은 3개까지만 선택된다
-00:01 +25: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
-00:01 +26: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
+00:02 +25: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
+00:02 +26: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
 00:02 +27: All tests passed!
