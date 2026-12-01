@@ -48,7 +48,9 @@ class PangTier {
 ///
 /// 제안값으로는 1단계 도달이 0.2%, 6단계가 28.3%로 쏠려 한 판 평균이
 /// 23.48M까지 올라간다(목표 6.75M). 보정값은 평균 6.70M으로 맞는다.
-/// 어느 쪽을 쓸지는 [확인 필요] — 현재 calib 적용.
+///
+/// 운영자 결정(2026-12-01): **보정값 적용 확정.**
+/// 제안값은 비교용으로 남겨 두고, 관리자에서 전환할 수 있게 한다.
 const pangNeedSpec = <int>[0, 600, 1200, 2200, 3400, 4800];
 const pangNeedCalib = <int>[0, 2500, 3800, 5000, 6300, 7700];
 
@@ -102,10 +104,57 @@ class Limit {
   /// 기획서 3.3 제안값 — 방문 인증 반경
   static const visitRadiusM = 100;
 
-  /// 초과 시 REJECTED (기획서 8.2)
-  /// 시뮬레이션에서 8,000점 초과가 2.1% 발생하고 최고 11,250점이 나왔다.
-  /// 상한을 12,000점으로 올릴 것을 제안함 — [확인 필요]
-  static const pangScoreCeil = 8000;
+  /// 초과 시 REJECTED (기획서 8.2 원안 8,000점)
+  ///
+  /// 4,000판 시뮬레이션에서 정상 플레이의 2.1%가 8,000점을 넘고
+  /// 최고 11,250점이 나왔다. 원안대로면 잘한 유저가 보상을 못 받는다.
+  /// 운영자 결정(2026-12-01): **12,000점으로 상향.**
+  static const pangScoreCeil = 12000;
+}
+
+// ── 오지팡팡 보드 ────────────────────────────────────────────────
+/// 보드 크기.
+///
+/// 시안은 6×7, 개발 기획서 본문은 7×7로 서로 달랐다.
+/// 운영자 결정(2026-12-01): **시안 기준 6×7.**
+/// 시안과 기획서가 어긋나면 시안을 따른다.
+class Board {
+  Board._();
+
+  static const cols = 6;
+  static const rows = 7;
+  static const cells = cols * rows;
+
+  /// 과일 종류 수
+  static const fruitKinds = 4;
+
+  /// 한 판 제한 시간(초)
+  static const seconds = 60;
+
+  // 점수 규칙 — 웹 프로토타입에서 검증한 값
+  /// 3개 매칭
+  static const score3 = 30;
+
+  /// 4개 매칭
+  static const score4 = 60;
+
+  /// 5개 이상 매칭
+  static const score5 = 100;
+
+  /// 연쇄 단계마다 더해지는 점수
+  static const comboStep = 30;
+
+  /// 황금 과일 배수
+  static const goldMultiplier = 2;
+
+  /// 얼음은 두 번 맞춰야 터진다
+  static const iceHits = 2;
+
+  // 단계별 방해 요소 개수 (기획서 8.1)
+  static const iceCount = 8;
+  static const honeyCount = 7;
+  static const chocoCount = 6;
+  static const goldCount = 5;
 }
 
 // ── 캐릭터 ───────────────────────────────────────────────────────

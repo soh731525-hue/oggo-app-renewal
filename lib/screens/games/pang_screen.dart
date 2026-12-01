@@ -12,7 +12,7 @@ import '../../widgets/art.dart';
 /// 오지팡팡 — 시작 화면과 단계표.
 ///
 /// 보드 엔진(매칭·연쇄·낙하)은 다음 단계에서 이식한다.
-/// 보드 크기는 시안이 6×7, 기획서 본문이 7×7 — [확인 필요]
+/// 보드 크기는 시안 기준 6×7로 확정 (Board.cols × Board.rows)
 class PangScreen extends StatelessWidget {
   const PangScreen({super.key});
 
