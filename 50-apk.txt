@@ -91,11 +91,11 @@ Loading local repository...
 [=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
 [=======================================] 100% Unzipping... android-ndk-r28c/CHA
 
-Running Gradle task 'assembleDebug'...                            190.6s
+Running Gradle task 'assembleDebug'...                            171.5s
 ✓ Built build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
 ✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
 ✓ Built build/app/outputs/flutter-apk/app-x86_64-debug.apk
 === 산출물 ===
--rw-r--r-- 1 runner runner 83M Dec  1 08:59 build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
--rw-r--r-- 1 runner runner 63M Dec  1 08:59 build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
--rw-r--r-- 1 runner runner 69M Dec  1 08:59 build/app/outputs/flutter-apk/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 83M Dec  1 09:00 build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+-rw-r--r-- 1 runner runner 63M Dec  1 09:00 build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
+-rw-r--r-- 1 runner runner 69M Dec  1 09:00 build/app/outputs/flutter-apk/app-x86_64-debug.apk
