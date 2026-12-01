@@ -1,13 +1,13 @@
 # 빌드 결과
 
-커밋: `f4cf4410086955bb76fbab3f53e7d7b35de941d5`
-시각: 2026-12-01 08:37:25 UTC
+커밋: `973fe1484707d4f6dadc89019f96377cc8630ddd`
+시각: 2026-12-01 08:40:55 UTC
 
 | 단계 | 결과 |
 |---|---|
 | 플랫폼 폴더 | success |
 | 패키지 | success |
-| 정적 분석 | failure |
+| 정적 분석 | success |
 | 테스트 | failure |
-| APK | failure |
-| 웹 | failure |
+| APK | success |
+| 웹 | success |

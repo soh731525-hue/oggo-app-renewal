@@ -1,25 +1,6 @@
 Compiling lib/main.dart for the Web...                          
-lib/screens/ogpark/ogpark_screen.dart:314:57:
-Error: Not a constant expression.
-                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
-                                                        ^
-lib/screens/ogpark/ogpark_screen.dart:314:57:
-Error: Type variables can't be used as constants.
-                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
-                                                        ^
-lib/screens/ogpark/ogpark_screen.dart:314:59:
-Error: The getter 'navy' isn't defined for the type 'Type'.
- - 'Type' is from 'dart:core'.
-                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
-                                                          ^^^^
-lib/screens/ogpark/ogpark_screen.dart:324:57:
-Error: The getter 'body' isn't defined for the type 'Type'.
- - 'Type' is from 'dart:core'.
-              child: Center(child: Text(empty, style: T.body)),
-                                                        ^^^^
-Error: Compilation failed.
 Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
 Use --no-wasm-dry-run to disable these warnings.
-Target dart2js failed: Error: Failed to compile application for the Web.
-Compiling lib/main.dart for the Web...                             24.0s
-Error: Failed to compile application for the Web.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 5716 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib/main.dart for the Web...                             31.2s
+✓ Built build/web
