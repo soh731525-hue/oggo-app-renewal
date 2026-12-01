@@ -122,6 +122,6 @@ Execution failed for task ':app:compileFlutterBuildDebug' (registered by plugin 
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 41s
-Running Gradle task 'assembleDebug'...                            101.7s
+BUILD FAILED in 2m 1s
+Running Gradle task 'assembleDebug'...                            121.9s
 Gradle task assembleDebug failed with exit code 1
