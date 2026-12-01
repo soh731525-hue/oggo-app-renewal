@@ -80,14 +80,15 @@ jobs:
           set -o pipefail
           flutter test --reporter expanded 2>&1 | tee /tmp/ci/40-test.txt
 
-      # ABI 별로 쪼개면 요즘 폰에 필요한 arm64 조각만 25MB 안팎으로 나온다.
-      # 통짜 debug APK 는 100MB 가까워 전달하기 어렵다.
-      - name: 안드로이드 APK 빌드 (debug · ABI 분리)
+      # release + ABI 분리. debug 는 디버깅 정보 때문에 arm64 만 83MB 였다.
+      # 서명 설정이 없으면 Flutter 기본 템플릿이 debug 키로 서명한다.
+      # 사내 테스트용으로는 충분하고, 스토어 배포 때 정식 키로 바꾸면 된다.
+      - name: 안드로이드 APK 빌드 (release · ABI 분리)
         id: apk
         continue-on-error: true
         run: |
           set -o pipefail
-          flutter build apk --debug --split-per-abi 2>&1 | tee /tmp/ci/50-apk.txt
+          flutter build apk --release --split-per-abi 2>&1 | tee /tmp/ci/50-apk.txt
           echo "=== 산출물 ===" | tee -a /tmp/ci/50-apk.txt
           ls -lh build/app/outputs/flutter-apk/*.apk | tee -a /tmp/ci/50-apk.txt
 
@@ -102,7 +103,7 @@ jobs:
         if: steps.apk.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: oggo-app-debug-apk
+          name: oggo-app-release-apk
           path: build/app/outputs/flutter-apk/*.apk
           retention-days: 14
 
@@ -111,7 +112,7 @@ jobs:
       - name: arm64 APK 를 apk 브랜치에 기록
         if: steps.apk.outcome == 'success'
         run: |
-          src=build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+          src=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           if [ ! -f "$src" ]; then
             echo "arm64 APK 없음 — 건너뜀"; ls -lh build/app/outputs/flutter-apk/ || true; exit 0
           fi
