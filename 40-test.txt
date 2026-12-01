@@ -1,0 +1,77 @@
+00:00 +0: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart
+test/logic_test.dart:98:29: Error: Couldn't find constructor 'GameUse'.
+        ..bingleUse = const GameUse(todayUsed: Limit.bingleDaily, monthM: 0);
+                            ^^^^^^^
+test/logic_test.dart:106:27: Error: Couldn't find constructor 'GameUse'.
+        ..pangUse = const GameUse(todayUsed: 1, monthM: 0);
+                          ^^^^^^^
+test/logic_test.dart:113:29: Error: Couldn't find constructor 'GameUse'.
+        ..bingleUse = const GameUse(todayUsed: 0, monthM: Limit.monthCapEach);
+                            ^^^^^^^
+00:00 +0 -1: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart [E]
+  Failed to load "/home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart":
+  Compilation failed for testPath=/home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: test/logic_test.dart:98:29: Error: Couldn't find constructor 'GameUse'.
+          ..bingleUse = const GameUse(todayUsed: Limit.bingleDaily, monthM: 0);
+                              ^^^^^^^
+  test/logic_test.dart:106:27: Error: Couldn't find constructor 'GameUse'.
+          ..pangUse = const GameUse(todayUsed: 1, monthM: 0);
+                            ^^^^^^^
+  test/logic_test.dart:113:29: Error: Couldn't find constructor 'GameUse'.
+          ..bingleUse = const GameUse(todayUsed: 0, monthM: Limit.monthCapEach);
+                              ^^^^^^^
+  .
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 36:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1029:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/future_impl.dart 961:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 990:13               Future._propagateToListeners
+  dart:async/future_impl.dart 874:9                Future._propagateToListeners
+  dart:async/future_impl.dart 732:5                Future._completeWithValue
+  dart:async/future_impl.dart 816:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone.dart 474:14                      Zone.runGuarded
+  dart:async/zone.dart 604:18                      Zone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+lib/screens/ogpark/ogpark_screen.dart:314:57: Error: Not a constant expression.
+                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                        ^
+lib/screens/ogpark/ogpark_screen.dart:314:57: Error: Type variables can't be used as constants.
+                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                        ^
+lib/screens/ogpark/ogpark_screen.dart:314:59: Error: The getter 'navy' isn't defined for the type 'Type'.
+ - 'Type' is from 'dart:core'.
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'navy'.
+                child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                          ^^^^
+lib/screens/ogpark/ogpark_screen.dart:324:57: Error: The getter 'body' isn't defined for the type 'Type'.
+ - 'Type' is from 'dart:core'.
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'body'.
+              child: Center(child: Text(empty, style: T.body)),
+                                                        ^^^^
+00:00 +0 -2: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart [E]
+  Failed to load "/home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart":
+  Compilation failed for testPath=/home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: lib/screens/ogpark/ogpark_screen.dart:314:57: Error: Not a constant expression.
+                  child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                          ^
+  lib/screens/ogpark/ogpark_screen.dart:314:57: Error: Type variables can't be used as constants.
+                  child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                          ^
+  lib/screens/ogpark/ogpark_screen.dart:314:59: Error: The getter 'navy' isn't defined for the type 'Type'.
+   - 'Type' is from 'dart:core'.
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'navy'.
+                  child: CircularProgressIndicator(color: T.navy, strokeWidth: 2.5),
+                                                            ^^^^
+  lib/screens/ogpark/ogpark_screen.dart:324:57: Error: The getter 'body' isn't defined for the type 'Type'.
+   - 'Type' is from 'dart:core'.
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'body'.
+                child: Center(child: Text(empty, style: T.body)),
+                                                          ^^^^
+  .
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart
+  /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart
