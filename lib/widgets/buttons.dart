@@ -158,45 +158,29 @@ class _Btn3DState extends State<Btn3D> {
           width: widget.expand ? double.infinity : null,
           child: Stack(
             children: [
-              // 아래 두께 면
-              Padding(
-                padding: EdgeInsets.only(top: _depth),
-                child: Container(
-                  width: widget.expand ? double.infinity : null,
-                  padding: pad,
+              // 아래 두께 면.
+              // 크기는 윗면이 정하고 이 면은 그 안을 채우기만 한다.
+              // (예전에는 높이를 맞추려고 투명 글자를 한 벌 더 깔았는데,
+              //  같은 글자가 두 번 그려져서 화면 읽기 프로그램이 두 번 읽고
+              //  테스트에서도 버튼을 특정하지 못했다.)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: _depth,
+                bottom: 0,
+                child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: _side,
                     borderRadius: radius,
                     boxShadow: _glow,
                   ),
-                  // 면 높이를 맞추기 위한 투명 글자
-                  child: Row(
-                    mainAxisSize:
-                        widget.expand ? MainAxisSize.max : MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (widget.icon != null) ...[
-                        SizedBox(width: widget.small ? 14 : 17),
-                        const SizedBox(width: 6),
-                      ],
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          style: style.copyWith(color: Colors.transparent),
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
-              // 윗면
+              // 윗면 — 누르면 두께만큼 내려앉는다. 전체 높이는 그대로 유지.
               AnimatedPadding(
                 duration: const Duration(milliseconds: 90),
                 curve: Curves.easeOut,
-                padding: EdgeInsets.only(top: sink),
+                padding: EdgeInsets.only(top: sink, bottom: _depth - sink),
                 child: Stack(
                   children: [
                     face,

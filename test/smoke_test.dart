@@ -93,6 +93,13 @@ void main() {
 
   testWidgets('오지팡팡 단계표가 6단계 모두 나온다', (tester) async {
     await pumpApp(tester);
+    // 오지팡팡 카드는 첫 화면 아래에 있어 스크롤해야 보인다
+    await tester.scrollUntilVisible(
+      find.text('오지팡팡'),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('오지팡팡'));
     await tester.pumpAndSettle();
     for (final name in [
