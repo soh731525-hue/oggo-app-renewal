@@ -110,6 +110,28 @@ jobs:
           path: build/web
           retention-days: 14
 
+      # 웹 빌드를 web-build 브랜치에 올린다.
+      # API 토큰 없이 git 으로 받아 미리보기 링크를 만들기 위함.
+      - name: 웹 빌드를 web-build 브랜치에 기록
+        if: steps.web.outcome == 'success'
+        run: |
+          echo "=== 웹 빌드 용량 ==="
+          du -sh build/web
+          du -ah build/web | sort -rh | head -15
+
+          cd /tmp
+          rm -rf webrepo && mkdir webrepo && cd webrepo
+          git init -q
+          git remote add origin \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git checkout -q --orphan web-build
+          cp -r "$GITHUB_WORKSPACE/build/web/." .
+          git add -A
+          git -c user.email=actions@github.com -c user.name="CI" \
+            commit -q -m "웹 빌드 $GITHUB_SHA"
+          git push -q --force origin web-build
+          echo "web-build 브랜치에 기록 완료"
+
       # 결과를 ci-log 브랜치에 남긴다. API 토큰 없이 git 으로 읽기 위함.
       - name: 결과를 ci-log 브랜치에 기록
         if: always()
