@@ -1,10 +1,13 @@
 name: Flutter 빌드
 
-# push 할 때마다 자동으로 돌고, 수동 실행도 된다
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+# 빌드 결과를 ci-log 브랜치에 기록하기 위해 쓰기 권한이 필요하다
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,47 +30,69 @@ jobs:
           channel: stable
           cache: true
 
-      - name: 버전 확인
+      - name: 로그 폴더 준비
         run: |
-          flutter --version
-          dart --version
+          mkdir -p /tmp/ci
+          {
+            echo "커밋: $GITHUB_SHA"
+            echo "시각: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo ""
+            flutter --version
+          } > /tmp/ci/00-version.txt 2>&1
+          cat /tmp/ci/00-version.txt
 
       # 레포에는 lib/ 와 pubspec.yaml 만 둔다.
       # android/ · web/ 은 여기서 만들어 붙인다 — lib/ 는 건드리지 않는다.
       - name: 플랫폼 폴더 생성
+        id: platforms
+        continue-on-error: true
         run: |
-          flutter create \
-            --project-name oggo_app \
-            --org kr.ogplatform \
-            --platforms=android,web \
-            /tmp/shell
-          cp -r /tmp/shell/android ./android
-          cp -r /tmp/shell/web ./web
-          echo "생성된 폴더:"; ls -d android web
+          set -o pipefail
+          {
+            flutter create \
+              --project-name oggo_app \
+              --org kr.ogplatform \
+              --platforms=android,web \
+              /tmp/shell
+            cp -r /tmp/shell/android ./android
+            cp -r /tmp/shell/web ./web
+            ls -d android web
+          } 2>&1 | tee /tmp/ci/10-create.txt
 
       - name: 패키지 받기
-        run: flutter pub get
+        id: pubget
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter pub get 2>&1 | tee /tmp/ci/20-pubget.txt
 
       - name: 정적 분석
         id: analyze
         continue-on-error: true
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos 2>&1 | tee /tmp/ci/30-analyze.txt
 
       - name: 테스트
         id: test
         continue-on-error: true
         run: |
-          if [ -d test ]; then flutter test; else echo "test 폴더 없음 — 건너뜀"; fi
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee /tmp/ci/40-test.txt
 
       - name: 안드로이드 APK 빌드 (debug)
         id: apk
         continue-on-error: true
-        run: flutter build apk --debug
+        run: |
+          set -o pipefail
+          flutter build apk --debug 2>&1 | tee /tmp/ci/50-apk.txt
 
       - name: 웹 빌드
         id: web
         continue-on-error: true
-        run: flutter build web --release
+        run: |
+          set -o pipefail
+          flutter build web --release 2>&1 | tee /tmp/ci/60-web.txt
 
       - name: APK 올리기
         if: steps.apk.outcome == 'success'
@@ -85,27 +110,58 @@ jobs:
           path: build/web
           retention-days: 14
 
-      # 각 단계 결과를 한눈에 보여주고, 실패가 있으면 빨갛게 끝낸다
-      - name: 결과 정리
+      # 결과를 ci-log 브랜치에 남긴다. API 토큰 없이 git 으로 읽기 위함.
+      - name: 결과를 ci-log 브랜치에 기록
+        if: always()
         run: |
           {
-            echo "## 빌드 결과"
+            echo "# 빌드 결과"
+            echo ""
+            echo "커밋: \`$GITHUB_SHA\`"
+            echo "시각: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
             echo ""
             echo "| 단계 | 결과 |"
             echo "|---|---|"
+            echo "| 플랫폼 폴더 | ${{ steps.platforms.outcome }} |"
+            echo "| 패키지 | ${{ steps.pubget.outcome }} |"
             echo "| 정적 분석 | ${{ steps.analyze.outcome }} |"
             echo "| 테스트 | ${{ steps.test.outcome }} |"
             echo "| APK | ${{ steps.apk.outcome }} |"
             echo "| 웹 | ${{ steps.web.outcome }} |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > /tmp/ci/SUMMARY.md
+          cat /tmp/ci/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
 
+          cd /tmp
+          rm -rf logrepo
+          git clone --depth 1 --branch ci-log \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            logrepo 2>/dev/null || {
+              mkdir logrepo && cd logrepo && git init -q
+              git remote add origin \
+                "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+              git checkout -q --orphan ci-log
+              cd /tmp
+            }
+          cd /tmp/logrepo
+          rm -rf ./*.txt ./*.md
+          cp /tmp/ci/*.txt /tmp/ci/*.md . 2>/dev/null || true
+          git add -A
+          git -c user.email=actions@github.com -c user.name="CI" \
+            commit -q -m "빌드 로그 $GITHUB_SHA" || echo "변경 없음"
+          git push -q --force origin ci-log
+          echo "ci-log 브랜치에 기록 완료"
+
+      - name: 실패 여부로 종료 코드 결정
+        if: always()
+        run: |
           fail=0
-          for r in "${{ steps.analyze.outcome }}" "${{ steps.test.outcome }}" \
+          for r in "${{ steps.platforms.outcome }}" "${{ steps.pubget.outcome }}" \
+                   "${{ steps.analyze.outcome }}" "${{ steps.test.outcome }}" \
                    "${{ steps.apk.outcome }}" "${{ steps.web.outcome }}"; do
             [ "$r" = "failure" ] && fail=1
           done
           if [ "$fail" = "1" ]; then
-            echo "실패한 단계가 있습니다 — 위 로그를 확인하세요."
+            echo "실패한 단계가 있습니다 — ci-log 브랜치의 로그를 확인하세요."
             exit 1
           fi
           echo "전 단계 통과"
