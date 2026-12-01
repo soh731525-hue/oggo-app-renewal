@@ -1,0 +1,16 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # 한글 주석·라벨이 많아 줄 길이 제한은 쓰지 않는다
+    lines_longer_than_80_chars: false
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    avoid_print: true
+
+analyzer:
+  errors:
+    # CI를 멈춰야 하는 것만 error로 올린다
+    unused_import: error
+    unused_local_variable: error
+    dead_code: error
