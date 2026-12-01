@@ -1,4 +1,4 @@
-Running Gradle task 'assembleDebug'...                          
+Running Gradle task 'assembleRelease'...                        
 Loading package information...                                                  
 Loading local repository...                                                     
 [                                       ] 3% Loading local repository...        
@@ -91,11 +91,13 @@ Loading local repository...
 [=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
 [=======================================] 100% Unzipping... android-ndk-r28c/CHA
 
-Running Gradle task 'assembleDebug'...                            171.5s
-✓ Built build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
-✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
-✓ Built build/app/outputs/flutter-apk/app-x86_64-debug.apk
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 5872 bytes (99.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Caught exception: Already watching path: /home/runner/work/oggo-app-renewal/oggo-app-renewal/android
+Running Gradle task 'assembleRelease'...                          164.7s
+✓ Built build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk (13.5MB)
+✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (16.0MB)
+✓ Built build/app/outputs/flutter-apk/app-x86_64-release.apk (17.2MB)
 === 산출물 ===
--rw-r--r-- 1 runner runner 83M Dec  1 09:00 build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
--rw-r--r-- 1 runner runner 63M Dec  1 09:00 build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
--rw-r--r-- 1 runner runner 69M Dec  1 09:00 build/app/outputs/flutter-apk/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 16M Dec  1 09:04 build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 13M Dec  1 09:04 build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner 17M Dec  1 09:04 build/app/outputs/flutter-apk/app-x86_64-release.apk
