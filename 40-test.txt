@@ -1,127 +1,29 @@
 00:00 +0: loading /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart
 00:00 +0: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
-00:00 +1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
-00:00 +2: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
-00:00 +3: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
-00:00 +4: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
-00:01 +5: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: 오지빙글 확률표 5만 회 추첨이 확률표에 수렴한다
-00:01 +6: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +7: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +8: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +9: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +10: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +11: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +12: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +13: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +14: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +15: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +16: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +17: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +18: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +19: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +20: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-00:01 +21: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
+00:00 +1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +2: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +3: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +4: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +5: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +6: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +7: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +8: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +9: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +10: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +11: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +12: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +13: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +14: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +15: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +16: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +17: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +18: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +19: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +20: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
+00:00 +21: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
 00:01 +22: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 2 widgets with text "출석하고 티켓 받기": [
-  Text("출석하고 티켓 받기", inherit: true, color: Color(alpha: 0.0000, red: 0.0000, green: 0.0000, blue:
-0.0000, colorSpace: ColorSpace.sRGB), size: 15.5, weight: 800, letterSpacing: -0.3, height: 1.1x,
-textAlign: center, overflow: ellipsis, maxLines: 1, dependencies: [DefaultSelectionStyle,
-DefaultTextStyle, MediaQuery]),
-  Text("출석하고 티켓 받기", inherit: true, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue:
-1.0000, colorSpace: ColorSpace.sRGB), size: 15.5, weight: 800, letterSpacing: -0.3, height: 1.1x,
-textAlign: center, overflow: ellipsis, maxLines: 1, dependencies: [DefaultSelectionStyle,
-DefaultTextStyle, MediaQuery]),
-]" (used in a call to "tap()") ambiguously found multiple matching widgets. The "tap()" method needs
-a single target.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2099:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure> (file:///home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart:42:18)
-<asynchronous suspension>
-#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:01 +22 -1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다 [E]
-  Test failed. See exception logs above.
-  The test description was: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
-  
-00:01 +22 -1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지파크 세그먼트 탭 세 개가 동작한다
-00:01 +23 -1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 관심 업종은 3개까지만 선택된다
-00:02 +24 -1: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TextWidgetFinder:<Found 2 widgets with text "티켓 1장으로 돌리기": [
-            Text("티켓 1장으로 돌리기", inherit: true, color: Color(alpha: 0.0000, red: 0.0000, green:
-0.0000, blue: 0.0000, colorSpace: ColorSpace.sRGB), size: 15.5, weight: 800, letterSpacing: -0.3,
-height: 1.1x, textAlign: center, overflow: ellipsis, maxLines: 1, dependencies:
-[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
-            Text("티켓 1장으로 돌리기", inherit: true, color: Color(alpha: 1.0000, red: 0.1176, green:
-0.1333, blue: 0.2706, colorSpace: ColorSpace.sRGB), size: 15.5, weight: 800, letterSpacing: -0.3,
-height: 1.1x, textAlign: center, overflow: ellipsis, maxLines: 1, dependencies:
-[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
-          ]>
-   Which: is too many
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart:90:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart line 90
-The test description was:
-  오지빙글 화면이 열리고 룰렛이 그려진다
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:02 +24 -2: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다 [E]
-  Test failed. See exception logs above.
-  The test description was: 오지빙글 화면이 열리고 룰렛이 그려진다
-  
-00:02 +24 -2: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "오지팡팡": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure> (file:///home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart:96:18)
-<asynchronous suspension>
-#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  오지팡팡 단계표가 6단계 모두 나온다
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:03 +24 -3: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다 [E]
-  Test failed. See exception logs above.
-  The test description was: 오지팡팡 단계표가 6단계 모두 나온다
-  
-00:03 +24 -3: Some tests failed.
-
-Failing tests:
-  /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
-  /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
-  /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 출석하면 티켓이 늘고 버튼이 완료로 바뀐다
+00:01 +23: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지파크 세그먼트 탭 세 개가 동작한다
+00:01 +24: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 관심 업종은 3개까지만 선택된다
+00:01 +25: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
+00:01 +26: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
+00:02 +27: All tests passed!

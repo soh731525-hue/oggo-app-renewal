@@ -91,5 +91,5 @@ Loading local repository...
 [=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
 [=======================================] 100% Unzipping... android-ndk-r28c/CHA
 
-Running Gradle task 'assembleDebug'...                            181.8s
+Running Gradle task 'assembleDebug'...                            179.2s
 ✓ Built build/app/outputs/flutter-apk/app-debug.apk
