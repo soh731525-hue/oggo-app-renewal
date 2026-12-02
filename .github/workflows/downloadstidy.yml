@@ -1,0 +1,121 @@
+name: 다운로드 정리 앱 빌드
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/DownloadsTidy/**"
+      - ".github/workflows/downloadstidy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: tools/DownloadsTidy
+
+    steps:
+      - name: 소스 가져오기
+        uses: actions/checkout@v4
+
+      - name: .NET 9 설치
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: 빌드 확인
+        id: build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ci
+          dotnet build -c Release 2>&1 | tee /tmp/ci/10-build.txt
+
+      # 실행 파일 두 가지를 만든다.
+      #  작은 것  — .NET 9 데스크톱 런타임이 깔린 PC에서만 돈다 (약 1MB)
+      #  큰 것    — 런타임 없이도 도는 단독 실행 파일 (약 70MB)
+      - name: 작은 실행 파일 (런타임 필요)
+        id: slim
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet publish -c Release -r win-x64 --self-contained false \
+            -p:PublishSingleFile=true \
+            -o out-slim 2>&1 | tee /tmp/ci/20-slim.txt
+          ls -lh out-slim | tee -a /tmp/ci/20-slim.txt
+
+      - name: 단독 실행 파일 (런타임 불필요)
+        id: standalone
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet publish -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:EnableCompressionInSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -o out-full 2>&1 | tee /tmp/ci/30-standalone.txt
+          ls -lh out-full | tee -a /tmp/ci/30-standalone.txt
+
+      - name: 실행 파일 올리기
+        if: steps.slim.outcome == 'success' || steps.standalone.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloads-tidy
+          path: |
+            tools/DownloadsTidy/out-slim/DownloadsTidy.exe
+            tools/DownloadsTidy/out-full/DownloadsTidy.exe
+          retention-days: 14
+
+      # 작은 쪽만 브랜치에 올린다. 큰 쪽은 Actions 에서 받으시면 된다.
+      - name: 결과를 tidy-exe 브랜치에 기록
+        if: always()
+        shell: bash
+        working-directory: .
+        run: |
+          {
+            echo "# 다운로드 정리 앱 빌드"
+            echo ""
+            echo "커밋: \`$GITHUB_SHA\`"
+            echo "시각: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo ""
+            echo "| 단계 | 결과 |"
+            echo "|---|---|"
+            echo "| 빌드 확인 | ${{ steps.build.outcome }} |"
+            echo "| 작은 실행 파일 | ${{ steps.slim.outcome }} |"
+            echo "| 단독 실행 파일 | ${{ steps.standalone.outcome }} |"
+          } > /tmp/ci/SUMMARY.md
+          cat /tmp/ci/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+          cd /tmp
+          rm -rf tidyrepo && mkdir tidyrepo && cd tidyrepo
+          git init -q
+          git remote add origin \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git checkout -q --orphan tidy-exe
+          cp /tmp/ci/*.txt /tmp/ci/*.md . 2>/dev/null || true
+          slim="$GITHUB_WORKSPACE/tools/DownloadsTidy/out-slim/DownloadsTidy.exe"
+          if [ -f "$slim" ]; then cp "$slim" DownloadsTidy.exe; ls -lh DownloadsTidy.exe; fi
+          git add -A
+          git -c user.email=actions@github.com -c user.name="CI" \
+            commit -q -m "tidy 빌드 $GITHUB_SHA" || echo "변경 없음"
+          git push -q --force origin tidy-exe
+          echo "tidy-exe 브랜치에 기록 완료"
+
+      - name: 실패 여부로 종료 코드 결정
+        if: always()
+        shell: bash
+        run: |
+          fail=0
+          for r in "${{ steps.build.outcome }}" "${{ steps.slim.outcome }}" "${{ steps.standalone.outcome }}"; do
+            [ "$r" = "failure" ] && fail=1
+          done
+          [ "$fail" = "1" ] && { echo "실패한 단계가 있습니다 — tidy-exe 브랜치의 로그를 확인하세요."; exit 1; }
+          echo "전 단계 통과"

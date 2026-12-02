@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- 트레이 아이콘(NotifyIcon)을 쓰기 위해 WinForms 도 함께 켠다 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DownloadsTidy</AssemblyName>
+    <RootNamespace>DownloadsTidy</RootNamespace>
+    <AssemblyTitle>다운로드 정리</AssemblyTitle>
+    <Product>다운로드 정리</Product>
+    <Company>주식회사 제비그룹</Company>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>ko;en</SatelliteResourceLanguages>
+    <!-- 단일 exe 로 묶을 때 경고가 에러가 되지 않도록 -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>

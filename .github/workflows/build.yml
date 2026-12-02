@@ -3,6 +3,11 @@ name: Flutter 빌드
 on:
   push:
     branches: [main]
+    # 윈도우 앱(tools/) 만 고쳤을 때는 Flutter 를 다시 빌드하지 않는다
+    paths-ignore:
+      - "tools/**"
+      - ".github/workflows/downloadstidy.yml"
+      - "**/*.md"
   workflow_dispatch:
 
 # 빌드 결과를 ci-log 브랜치에 기록하기 위해 쓰기 권한이 필요하다
