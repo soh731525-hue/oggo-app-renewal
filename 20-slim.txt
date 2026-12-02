@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\DownloadsTidy.csproj (in 8.89 sec).
+  DownloadsTidy -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\bin\Release\net9.0-windows\win-x64\DownloadsTidy.dll
+  DownloadsTidy -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\out-slim\
+total 224K
+-rwxr-xr-x 1 runneradmin 197121 200K Dec  2 07:15 DownloadsTidy.exe
+-rw-r--r-- 1 runneradmin 197121  22K Dec  2 07:15 DownloadsTidy.pdb

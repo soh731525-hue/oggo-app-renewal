@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\DownloadsTidy.csproj (in 84 ms).
+  DownloadsTidy -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\bin\Release\net9.0-windows\DownloadsTidy.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:15.32

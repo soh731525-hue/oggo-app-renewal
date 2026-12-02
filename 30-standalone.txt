@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DownloadsTidy -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\bin\Release\net9.0-windows\win-x64\DownloadsTidy.dll
+  DownloadsTidy -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\DownloadsTidy\out-full\
+total 66M
+-rwxr-xr-x 1 runneradmin 197121 66M Dec  2 07:15 DownloadsTidy.exe
+-rw-r--r-- 1 runneradmin 197121 22K Dec  2 07:15 DownloadsTidy.pdb
