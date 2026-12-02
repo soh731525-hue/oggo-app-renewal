@@ -10,4 +10,4 @@ Analyzing oggo-app-renewal...
    info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/screens/me/me_screen.dart:158:35 • prefer_const_constructors
    info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/screens/me/me_screen.dart:159:46 • prefer_const_constructors
 
-9 issues found. (ran in 8.9s)
+9 issues found. (ran in 8.8s)

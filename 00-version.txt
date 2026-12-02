@@ -1,7 +1,7 @@
-커밋: 6ccd228d5cac8b1a1392af4003e4571833b608ab
-시각: 2026-12-01 09:07:10 UTC
+커밋: f2b12f0ecab513b545bf18ccea193b03606d50a1
+시각: 2026-12-02 06:31:17 UTC
 
 Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision ae9b586f34 (12 days ago) • 2026-11-18 17:01:07 -0800
-Engine • hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (13 days ago) • 2026-11-18 01:50:07.000Z
+Framework • revision ae9b586f34 (13 days ago) • 2026-11-18 17:01:07 -0800
+Engine • hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (14 days ago) • 2026-11-18 01:50:07.000Z
 Tools • Dart 3.14.0 • DevTools 2.61.0
