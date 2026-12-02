@@ -6,6 +6,7 @@ on:
     paths:
       - "tools/DownloadsTidy/**"
       - ".github/workflows/downloadstidy.yml"
+    # 판촉물 생성기는 별도 워크플로가 맡는다
   workflow_dispatch:
 
 permissions:

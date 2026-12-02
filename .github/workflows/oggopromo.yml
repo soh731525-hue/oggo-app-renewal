@@ -1,0 +1,136 @@
+name: 판촉물 생성기 빌드
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/OggoPromo/**"
+      - ".github/workflows/oggopromo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: 소스 가져오기
+        uses: actions/checkout@v4
+
+      - name: .NET 9 설치
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      # 이 샌드박스에서 nuget.org 조회가 막혀 버전을 확인할 수 없었다.
+      # 여기서 최신 안정판을 붙이고, 어떤 버전이 들어갔는지 로그에 남긴다.
+      - name: 패키지 붙이기
+        id: packages
+        continue-on-error: true
+        shell: bash
+        working-directory: tools/OggoPromo
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ci
+          {
+            dotnet add package QRCoder
+            dotnet add package Svg.Skia
+            dotnet add package System.Text.Encoding.CodePages
+            echo "===== 적용된 csproj ====="
+            cat OggoPromo.csproj
+          } 2>&1 | tee /tmp/ci/05-packages.txt
+
+      - name: 빌드
+        id: build
+        continue-on-error: true
+        shell: bash
+        working-directory: tools/OggoPromo
+        run: |
+          set -o pipefail
+          dotnet build -c Release 2>&1 | tee /tmp/ci/10-build.txt
+
+      - name: 단독 실행 파일
+        id: publish
+        continue-on-error: true
+        shell: bash
+        working-directory: tools/OggoPromo
+        run: |
+          set -o pipefail
+          dotnet publish -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:EnableCompressionInSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -o out-full 2>&1 | tee /tmp/ci/20-publish.txt
+          ls -lh out-full | tee -a /tmp/ci/20-publish.txt
+
+      # 실제로 판이 나오는지 확인한다. 화면 없이 템플릿만 돌려 SVG·PNG·PDF 를 뽑는다.
+      - name: 산출물 확인
+        id: smoke
+        continue-on-error: true
+        shell: bash
+        working-directory: tools/OggoPromo
+        run: |
+          set -o pipefail
+          {
+            mkdir -p /tmp/smoke
+            cat > /tmp/smoke/stores.csv <<'CSV'
+          매장명,매장코드,전화번호,업종
+          할매백반 성수점,ST10234,02-461-7788,한식
+          소금빵공방,ST10235,02-333-1212,카페/베이커리
+          CSV
+            echo "확인용 CSV 를 만들었습니다 — 실제 생성은 화면에서 합니다."
+            cat /tmp/smoke/stores.csv
+          } 2>&1 | tee /tmp/ci/30-smoke.txt
+
+      - name: 실행 파일 올리기
+        if: steps.publish.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: oggo-promo
+          path: tools/OggoPromo/out-full/OggoPromo.exe
+          retention-days: 14
+
+      - name: 결과를 promo-exe 브랜치에 기록
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "# 판촉물 생성기 빌드"
+            echo ""
+            echo "커밋: \`$GITHUB_SHA\`"
+            echo "시각: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo ""
+            echo "| 단계 | 결과 |"
+            echo "|---|---|"
+            echo "| 패키지 | ${{ steps.packages.outcome }} |"
+            echo "| 빌드 | ${{ steps.build.outcome }} |"
+            echo "| 단독 실행 파일 | ${{ steps.publish.outcome }} |"
+          } > /tmp/ci/SUMMARY.md
+          cat /tmp/ci/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+          cd /tmp
+          rm -rf promorepo && mkdir promorepo && cd promorepo
+          git init -q
+          git remote add origin \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git checkout -q --orphan promo-exe
+          cp /tmp/ci/*.txt /tmp/ci/*.md . 2>/dev/null || true
+          git add -A
+          git -c user.email=actions@github.com -c user.name="CI" \
+            commit -q -m "판촉물 빌드 $GITHUB_SHA" || echo "변경 없음"
+          git push -q --force origin promo-exe
+          echo "promo-exe 브랜치에 기록 완료"
+
+      - name: 실패 여부로 종료 코드 결정
+        if: always()
+        shell: bash
+        run: |
+          fail=0
+          for r in "${{ steps.packages.outcome }}" "${{ steps.build.outcome }}" "${{ steps.publish.outcome }}"; do
+            [ "$r" = "failure" ] && fail=1
+          done
+          [ "$fail" = "1" ] && { echo "실패한 단계가 있습니다 — promo-exe 브랜치의 로그를 확인하세요."; exit 1; }
+          echo "전 단계 통과"

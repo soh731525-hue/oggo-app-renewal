@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>OggoPromo</AssemblyName>
+    <RootNamespace>OggoPromo</RootNamespace>
+    <AssemblyTitle>오지고랜드 판촉물 생성기</AssemblyTitle>
+    <Product>오지고랜드 판촉물 생성기</Product>
+    <Company>주식회사 제비그룹</Company>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>ko;en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!--
+    패키지 두 개가 필요하다.
+      QRCoder   — QR 코드 생성
+      Svg.Skia  — SVG 를 PNG·PDF 로 렌더 (벡터 유지)
+    이 샌드박스에서 nuget.org 조회가 막혀 있어 버전을 확인할 수 없었다.
+    CI 가 최신 안정판을 붙이고 로그에 적으면, 그 버전으로 여기에 고정한다.
+  -->
+
+</Project>
