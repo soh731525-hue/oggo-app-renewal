@@ -25,9 +25,8 @@ jobs:
         with:
           dotnet-version: "9.0.x"
 
-      # 이 샌드박스에서 nuget.org 조회가 막혀 버전을 확인할 수 없었다.
-      # 여기서 최신 안정판을 붙이고, 어떤 버전이 들어갔는지 로그에 남긴다.
-      - name: 패키지 붙이기
+      # 버전은 csproj 에 고정돼 있다. 받아지는지만 확인한다.
+      - name: 패키지 받기
         id: packages
         continue-on-error: true
         shell: bash
@@ -35,13 +34,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p /tmp/ci
-          {
-            dotnet add package QRCoder
-            dotnet add package Svg.Skia
-            dotnet add package System.Text.Encoding.CodePages
-            echo "===== 적용된 csproj ====="
-            cat OggoPromo.csproj
-          } 2>&1 | tee /tmp/ci/05-packages.txt
+          dotnet restore 2>&1 | tee /tmp/ci/05-packages.txt
 
       - name: 빌드
         id: build

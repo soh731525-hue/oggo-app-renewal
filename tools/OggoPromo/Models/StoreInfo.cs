@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace OggoPromo.Models;
 
 /// <summary>판촉물 한 장에 들어갈 매장 정보.</summary>

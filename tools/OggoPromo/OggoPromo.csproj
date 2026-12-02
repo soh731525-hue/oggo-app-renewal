@@ -16,12 +16,13 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
-  <!--
-    패키지 두 개가 필요하다.
-      QRCoder   — QR 코드 생성
-      Svg.Skia  — SVG 를 PNG·PDF 로 렌더 (벡터 유지)
-    이 샌드박스에서 nuget.org 조회가 막혀 있어 버전을 확인할 수 없었다.
-    CI 가 최신 안정판을 붙이고 로그에 적으면, 그 버전으로 여기에 고정한다.
-  -->
+  <ItemGroup>
+    <!-- QR 코드 생성 -->
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <!-- SVG 를 PNG·PDF 로 렌더 (벡터 유지). SkiaSharp 4.151.1 을 함께 끌어온다 -->
+    <PackageReference Include="Svg.Skia" Version="5.2.4" />
+    <!-- 엑셀에서 저장한 한글 CSV(CP949) 를 읽기 위해 -->
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" />
+  </ItemGroup>
 
 </Project>
