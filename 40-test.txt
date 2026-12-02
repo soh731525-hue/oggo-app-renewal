@@ -26,8 +26,8 @@
 00:00 +24: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +25: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
 00:00 +26: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
-00:01 +27: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 앱이 뜨고 마이랜드가 첫 화면
-00:01 +28: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: 월 한도 절삭 남은 한도보다 큰 칸이 나오면 남은 만큼만 지급
+00:01 +27: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/logic_test.dart: 오지빙글 확률표 5만 회 추첨이 확률표에 수렴한다
+00:01 +28: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
 00:01 +29: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
 00:01 +30: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
 00:01 +31: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 탭 5개가 모두 예외 없이 그려진다
@@ -49,4 +49,4 @@
 00:02 +47: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 관심 업종은 3개까지만 선택된다
 00:02 +48: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지빙글 화면이 열리고 룰렛이 그려진다
 00:02 +49: /home/runner/work/oggo-app-renewal/oggo-app-renewal/test/smoke_test.dart: 오지팡팡 단계표가 6단계 모두 나온다
-00:03 +50: All tests passed!
+00:02 +50: All tests passed!
