@@ -53,8 +53,11 @@ jobs:
         working-directory: tools/OggoPromo
         run: |
           set -o pipefail
+          # 네이티브 라이브러리(libSkiaSharp·libHarfBuzzSharp)까지 exe 안에 넣는다.
+          # 빼면 실행 파일만 들고 가서 바로 죽는다.
           dotnet publish -c Release -r win-x64 --self-contained false \
             -p:PublishSingleFile=true -p:DebugType=none \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
             -o out-slim 2>&1 | tee /tmp/ci/15-slim.txt
           ls -lh out-slim | tee -a /tmp/ci/15-slim.txt
 
