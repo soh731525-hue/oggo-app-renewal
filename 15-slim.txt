@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored D:\a\oggo-app-renewal\oggo-app-renewal\tools\OggoPromo\OggoPromo.csproj (in 9.08 sec).
+C:\Users\runneradmin\.nuget\packages\system.text.encoding.codepages\11.0.0\buildTransitive\netcoreapp2.0\System.Text.Encoding.CodePages.targets(4,5): warning : System.Text.Encoding.CodePages 11.0.0 doesn't support net9.0-windows and has not been tested with it. Consider upgrading your TargetFramework to net10.0 or later. You may also set <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings> in the project file to ignore this warning and attempt to run in this unsupported configuration at your own risk. [D:\a\oggo-app-renewal\oggo-app-renewal\tools\OggoPromo\OggoPromo.csproj]
+  OggoPromo -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\OggoPromo\bin\Release\net9.0-windows\win-x64\OggoPromo.dll
+  OggoPromo -> D:\a\oggo-app-renewal\oggo-app-renewal\tools\OggoPromo\out-slim\
+total 127M
+-rwxr-xr-x 1 runneradmin 197121 19M Dec  2 07:20 OggoPromo.exe
+-rw-r--r-- 1 runneradmin 197121 23M Oct 29 07:09 libHarfBuzzSharp.pdb
+-rw-r--r-- 1 runneradmin 197121 86M Aug  5 03:53 libSkiaSharp.pdb
